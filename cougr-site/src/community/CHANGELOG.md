@@ -4,6 +4,12 @@
 
 ### Changed
 
+- `DelayedExecutionPolicy` now limits pending operations to 32 by default.
+  Use `with_max_pending` to configure the limit and `prune_expired` to reclaim
+  expired entries in batches. Scheduling extends storage TTLs. Both execution
+  paths clear the stored payload. Use `execute_ready_payload` to verify the
+  action and retrieve the original bytes. `StandardsError` adds `QueueFull`
+  (81) and `OperationActionMismatch` (82).
 - **Breaking for `zk::experimental` BLS12-381 users.**
   `bls12_381_verify_aggregated_same_msg` now takes `&[PopVerifiedKey]` instead
   of raw G2 public keys, so same-message aggregation can no longer be forged
